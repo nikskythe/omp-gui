@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output and archived local builds
+web/dist/
+web/dist-*/
+coverage/
+playwright-report/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs and runtime data
+*.log
+logs/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,24 @@
+.overlay.native-terminal-overlay { padding: 12px; }
+.native-terminal-overlay > .native-terminal-dialog {
+  display: flex; flex-direction: column; width: min(100%, 1280px); height: min(860px, calc(100dvh - 24px)); max-height: none;
+  overflow: hidden; padding: 12px 14px 14px;
+}
+.native-terminal-dialog .dialog-head { margin-bottom: 8px; }
+.native-terminal-dialog .dialog-head p { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.native-terminal-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+.native-terminal-status { display: flex; align-items: center; gap: 8px; min-height: 22px; margin-bottom: 8px; font-size: 12px; color: var(--muted); }
+.native-terminal-status .status-dot.connecting { background: var(--warning); }
+.native-terminal-status .status-dot.stopped { background: var(--muted); }
+.native-terminal-status .status-dot.failed { background: var(--error); }
+.native-terminal-status kbd { font-family: var(--console); border: 1px solid var(--line); padding: 0 4px; }
+.native-terminal-hint { margin-left: auto; }
+.native-terminal-error { margin-bottom: 8px; padding: 6px 9px; border: 1px solid var(--error-line); background: var(--error-surface); color: var(--error); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.native-terminal-screen { flex: 1; min-height: 0; padding: 6px; background: var(--well); border: 1px solid var(--line); }
+.native-terminal-screen:focus-within { border-color: var(--line-strong); }
+.native-terminal-screen .xterm { height: 100%; }
+@media (max-width: 640px) {
+  .overlay.native-terminal-overlay { padding: 0; }
+  .native-terminal-overlay > .native-terminal-dialog { height: 100dvh; width: 100%; }
+  .native-terminal-dialog .dialog-head { flex-wrap: wrap; }
+  .native-terminal-hint { display: none; }
+}
