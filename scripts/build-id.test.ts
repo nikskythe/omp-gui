@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { mkdir, mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { build } from 'vite';
@@ -15,11 +15,12 @@ test('пересборка после правки сервера требует
   try {
     await mkdir(root);
     await mkdir(server);
+    const buildRoot = await realpath(root);
     await Bun.write(join(root, 'index.html'), '<html><head></head><body><script type="module" src="/main.js"></script></body></html>');
     await Bun.write(join(root, 'main.js'), 'document.body.textContent = "Relay";');
     const entry = join(server, 'index.ts');
     async function bundle() {
-      await build({ ...config, configFile: false, root, logLevel: 'silent', build: { minify: false } });
+      await build({ ...config, configFile: false, root: buildRoot, logLevel: 'silent', build: { minify: false } });
       const html = await Bun.file(join(root, 'dist', 'index.html')).text();
       const id = /<meta name="relay-build-id" content="([^"]+)">/.exec(html)?.[1];
       const asset = /src="(\/assets\/[^"]+)"/.exec(html)?.[1];

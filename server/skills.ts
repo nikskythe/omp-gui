@@ -134,7 +134,13 @@ async function addUninstallTargets(list: SkillListData, locations: SkillLocation
       throw error;
     }
     for (const skill of rows) {
-      const parts: string[] = relative(store, skill.filePath).split(sep);
+      const discoveredPath = resolve(skill.filePath);
+      const canonicalPath = await realpath(discoveredPath).catch(error => {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
+        throw error;
+      });
+      const path = canonicalPath ?? join(store, relative(resolve(locations.store), discoveredPath));
+      const parts: string[] = relative(store, path).split(sep);
       if (parts.length !== 4 || parts[3] !== 'SKILL.md') continue;
       const id = `${parts[0]}/${parts[1]}`;
       if (!SCOPED_NAME.test(id) || !Object.hasOwn(entries, id) || entries[id]?.version !== parts[2]) continue;

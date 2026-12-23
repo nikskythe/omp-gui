@@ -1,6 +1,6 @@
 import { open, readdir, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { isAbsolute, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { resolveLaunch } from './omp-process';
 import { activeProfileOf, type ChatSnapshot, type Frame } from './types';
@@ -100,7 +100,8 @@ export async function localArtifact(chat: ChatSnapshot, name: unknown) {
   }
   if (typeof name !== 'string' || name.includes('\0') || /[/\\:]/.test(name) || name === '.' || name === '..') throw new Error('Недопустимое имя файла.');
   const root = await realpath(path);
-  if (relative(resolve(path), root)) throw new Error('Каталог артефактов перенаправлен.');
+  const expected = join(await realpath(dirname(path)), basename(path));
+  if (relative(expected, root)) throw new Error('Каталог артефактов перенаправлен.');
   const target = await realpath(join(root, name));
   if (!within(root, target)) throw new Error('Файл находится вне каталога артефактов.');
   const handle = await open(target, 'r');
