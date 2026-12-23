@@ -2,6 +2,8 @@
 
 Локальный веб-интерфейс для установленного oh-my-pi. Bun запускает отдельный процесс `omp --mode rpc-ui` для каждого открытого чата и передаёт его RPC-события в React через WebSocket.
 
+![Интерфейс Relay](docs/relay-screenshot.png)
+
 ## Быстрый старт
 
 - [Инструкция для macOS](docs/macos.md)
