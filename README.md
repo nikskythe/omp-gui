@@ -7,7 +7,6 @@
 ## Быстрый старт
 
 - [Инструкция для macOS](docs/macos.md)
-- [Публикация на GitHub](docs/github.md)
 - Windows: дважды щёлкните **Start Relay.cmd** после установки Bun и OMP.
 
 Для macOS и Linux используйте команды Bun из терминала. Relay не включает OMP: установите `@oh-my-pi/pi-coding-agent` отдельно, предпочтительно через `bun install -g`, чтобы был доступен `dist/cli.js`.
